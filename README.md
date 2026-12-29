@@ -4,6 +4,8 @@ An envelope budget that runs in your browser. Put your money into envelopes, spe
 
 > Improved version, built in 2026. The original was a university group project.
 
+**[Open the live demo](https://scarlet-rave.github.io/Budget-Tracker/)**. It starts with sample data, so you can try it straight away.
+
 ![The envelopes page with sample data](docs/envelopes.png)
 
 ## Features
