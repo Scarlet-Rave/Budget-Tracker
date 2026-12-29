@@ -5,9 +5,8 @@ import { rm } from './money.js';
 import { monthOf, isStamp } from './dates.js';
 
 export const COLOURS = {
-  forest: ['#213629', '#f3fbe6'], blue: ['#2451c9', '#ffffff'], white: ['#ffffff', '#1b2e22'],
-  yellow: ['#f6d63a', '#1b2e22'], pink: ['#c81e64', '#ffffff'], purple: ['#6a35c4', '#ffffff'],
-  teal: ['#0c6e52', '#ffffff'], sky: ['#8ed1f7', '#1b2e22'], lilac: ['#dcbcf7', '#1b2e22'], wine: ['#7a1f33', '#ffffff'],
+  forest: '#2f5240', blue: '#3f6fe8', grey: '#9aa89e', yellow: '#f0c544', pink: '#df4a80',
+  purple: '#7d5bd6', teal: '#1f9a76', sky: '#74bfe8', lilac: '#c3a0ea', wine: '#8f3a4d',
 };
 export const FREE = 'free';
 export const MIN_START = 10_000;
@@ -180,7 +179,7 @@ function checkOwner(name, opening) {
 }
 
 export const STARTERS = [
-  ['food', 'Food', 'forest'], ['transport', 'Transport', 'blue'], ['study', 'Study', 'white'], ['phone', 'Phone', 'yellow'],
+  ['food', 'Food', 'forest'], ['transport', 'Transport', 'blue'], ['study', 'Study', 'grey'], ['phone', 'Phone', 'yellow'],
   ['fun', 'Fun', 'pink'], ['shopping', 'Shopping', 'purple'], ['savings', 'Savings', 'teal', true],
 ].map(([id, name, colour, saving = false]) => ({ id, name, colour, saving }));
 

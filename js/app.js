@@ -21,8 +21,8 @@ let toastTimer;
 const thisMonth = () => D.monthOf(now());
 const isNow = () => month === thisMonth();
 const nameOf = id => (id === FREE ? 'Not planned yet' : B.envelope(state, id)?.name ?? '');
-const swatch = id => `<i class="sw" style="--c:${id === null ? '#9cc765' : B.COLOURS[B.envelope(state, id).colour][0]}"></i>`;
-const colourOf = id => (id === FREE ? ['#9cc765', '#1b2e22'] : B.COLOURS[B.envelope(state, id).colour]);
+const swatch = id => `<i class="sw" style="--c:${colourOf(id ?? FREE)}"></i>`;
+const colourOf = id => (id === FREE ? '#b5e477' : B.COLOURS[B.envelope(state, id).colour]);
 const options = (list, value) => list.map(([v, t]) => `<option value="${esc(v)}"${v === value ? ' selected' : ''}>${esc(t)}</option>`).join('');
 const list = names => names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
 const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
@@ -147,7 +147,7 @@ function drawHome() {
 function makeEnvelope(id) {
   const n = document.createElement('div');
   n.className = 'env'; n.dataset.id = id;
-  n.innerHTML = `<span class="back"></span><span class="note"></span><span class="note"></span><span class="note"></span><button type="button" class="front"><b></b><strong></strong><small></small></button><button type="button" class="pen" data-edit="${id}">${pencil}</button>`;
+  n.innerHTML = `<span class="back"></span><span class="note"></span><button type="button" class="front"><b></b><strong></strong><small></small></button><button type="button" class="pen" data-edit="${id}">${pencil}</button>`;
   return n;
 }
 function makeAdd() {
@@ -157,9 +157,9 @@ function makeAdd() {
   return n;
 }
 function fillEnvelope(n, id, sum) {
-  const free = id === FREE, e = free ? { left: sum.free, plan: 0, spent: 0 } : sum.envelopes.find(x => x.id === id), [c, t] = colourOf(id);
-  n.style.setProperty('--c', c); n.style.setProperty('--t', t);
-  n.classList.toggle('pale', c === '#ffffff');
+  const free = id === FREE, e = free ? { left: sum.free, plan: 0, spent: 0 } : sum.envelopes.find(x => x.id === id);
+  n.style.setProperty('--c', colourOf(id));
+  n.classList.toggle('over', e.left < 0 && !e.saving);
   let big, small, ratio;
   if (free) {
     big = rm(Math.abs(e.left)); small = e.left < 0 ? 'more planned than you have' : e.left ? 'ready to use' : 'every ringgit has a job';
@@ -170,14 +170,12 @@ function fillEnvelope(n, id, sum) {
   } else {
     ratio = e.plan ? e.left / e.plan : 0;
     big = e.left < 0 ? `${rm(-e.left)} over` : rm(e.left);
-    small = e.left < 0 ? `the plan was ${rm(e.plan)}` : !e.plan ? 'nothing planned' : ratio === 0 ? `all ${rm(e.plan)} used` : ratio <= 0.15 ? `nearly empty, of ${rm(e.plan)}` : `left of ${rm(e.plan)}`;
+    small = e.left < 0 ? `planned ${rm(e.plan)}` : !e.plan ? 'nothing planned' : ratio === 0 ? `all ${rm(e.plan)} used` : ratio <= 0.15 ? `low, of ${rm(e.plan)}` : `left of ${rm(e.plan)}`;
   }
   ratio = Math.max(0, Math.min(1, ratio));
-  const shown = ratio === 0 ? 0 : ratio > 0.6 ? 3 : ratio > 0.25 ? 2 : 1;
-  n.querySelectorAll('.note').forEach((p, i) => {
-    const lift = i < shown ? 7 + 25 * ratio - i * (2 + 7 * ratio) : -4;
-    p.style.top = `${36 - lift}%`; p.style.opacity = i < shown ? 1 : 0;
-  });
+  // The note rises with the share of money left, and disappears when there is none.
+  const note = n.querySelector('.note');
+  note.style.top = `${ratio ? 29 - 28 * ratio : 40}%`; note.style.opacity = ratio ? 1 : 0;
   n.querySelector('b').textContent = nameOf(id);
   n.querySelector('strong').textContent = big;
   n.querySelector('small').textContent = small;
@@ -342,7 +340,7 @@ function openEnvelope(id = null) {
   $('envPlanLabel').textContent = `Plan for ${D.monthName(month)} (RM)`;
   f.elements.name.value = e?.name ?? ''; f.elements.plan.value = e ? plain(e.plan) : '';
   f.elements.plan.placeholder = '50.00';
-  $('swatches').innerHTML = Object.entries(B.COLOURS).map(([c, [hex]]) => `<label style="--c:${hex}"><input type="radio" name="colour" value="${c}"${c === colour ? ' checked' : ''}><span class="vh">${c}</span></label>`).join('');
+  $('swatches').innerHTML = Object.entries(B.COLOURS).map(([c, hex]) => `<label style="--c:${hex}"><input type="radio" name="colour" value="${c}"${c === colour ? ' checked' : ''}><span class="vh">${c}</span></label>`).join('');
   $('savingRow').hidden = Boolean(e); f.elements.saving.checked = false;
   $('envDanger').hidden = !e;
   if (e) {
@@ -428,7 +426,7 @@ function drawMonths() {
   lineChart($('line'), days, sum.planned, month);
   $('lineTable').innerHTML = `<table><thead><tr><th>Day</th><th class="n">Spent</th><th class="n">So far</th></tr></thead><tbody>${days.map(d => `<tr><td>${d.day}</td><td class="n">${rm(d.sen)}</td><td class="n">${rm(d.total)}</td></tr>`).join('')}</tbody></table>`;
   const max = Math.max(1, ...sum.envelopes.map(e => Math.max(e.plan, e.spent)));
-  $('bars').innerHTML = sum.envelopes.filter(e => e.plan || e.spent).map(e => `<div class="barrow"><span>${esc(e.name)}</span><b>${rm(e.spent)}</b><div class="track"><i style="width:${e.spent / max * 100}%;--c:${B.COLOURS[e.colour][0]}" class="${e.colour === 'white' ? 'pale' : ''}"></i>${e.plan ? `<u style="left:${e.plan / max * 100}%"></u>` : ''}</div><small>${e.saving ? (e.left > 0 ? `${rm(e.left)} to go` : 'Goal reached') : e.left < 0 ? `${rm(-e.left)} over the plan` : `${rm(e.left)} left of ${rm(e.plan)}`}</small></div>`).join('') || '<p>No envelopes were used this month.</p>';
+  $('bars').innerHTML = sum.envelopes.filter(e => e.plan || e.spent).map(e => `<div class="barrow"><span>${esc(e.name)}</span><b>${rm(e.spent)}</b><div class="track"><i style="width:${e.spent / max * 100}%;--c:${B.COLOURS[e.colour]}"></i>${e.plan ? `<u style="left:${e.plan / max * 100}%"></u>` : ''}</div><small>${e.saving ? (e.left > 0 ? `${rm(e.left)} to go` : 'Goal reached') : e.left < 0 ? `${rm(-e.left)} over the plan` : `${rm(e.left)} left of ${rm(e.plan)}`}</small></div>`).join('') || '<p>No envelopes were used this month.</p>';
   const list = [];
   for (let m = thisMonth(); m >= state.start && list.length < 12; m = D.shiftMonth(m, -1)) list.push(B.summary(state, m));
   const mm = Math.max(1, ...list.map(s => s.spent));

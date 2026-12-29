@@ -147,7 +147,7 @@ for (const [w, h] of sizes) flows[`layout ${w}x${h}`] = async () => {
 };
 
 const queue = Object.entries(flows); let passed = 0; const t0 = Date.now();
-await Promise.all(Array.from({ length: 5 }, async () => {
+await Promise.all(Array.from({ length: 7 }, async () => {
   while (queue.length) { const [name, run] = queue.shift(); try { await run(); passed++; console.log('✔', name); } catch (e) { failures.push(`${name}: ${e.message.split('\n').slice(0, 6).join(' | ')}`); console.log('✖', name); } }
 }));
 await browser.close(); server.kill();

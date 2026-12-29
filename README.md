@@ -10,7 +10,7 @@ An envelope budget that runs in your browser. Put your money into envelopes, spe
 
 ## Features
 
-- **Envelopes:** each one shows what is left. Drag money from one to another, or use the form. Dragging onto an overspent envelope moves enough to cover it.
+- **Envelopes:** the note inside rises and falls with the money left. Drag money from one to another, or use the form. Dragging onto an overspent envelope moves enough to cover it.
 - **Monthly plans:** fill every envelope at once, or repeat last month.
 - **History:** search, filter, edit, delete with undo, and save as a CSV file.
 - **Months:** spending day by day, by envelope, and month by month.
@@ -49,7 +49,7 @@ HTML, CSS and JavaScript, with no framework. Playwright is used only for testing
 ## Data and licences
 
 - All names, entries and amounts in the sample are invented.
-- Fonts: [Gabarito](fonts/Gabarito-OFL.txt) and [Albert Sans](fonts/AlbertSans-OFL.txt), both under the SIL Open Font License.
+- Font: [Albert Sans](fonts/AlbertSans-OFL.txt), under the SIL Open Font License.
 
 ## Known limits
 

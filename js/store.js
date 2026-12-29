@@ -17,7 +17,8 @@ function put(which, text) {
 function read(which) {
   const text = get(which);
   if (text === null) return null;
-  try { const s = JSON.parse(text); if (isValid(s)) return s; } catch { /* handled below */ }
+  try { const s = JSON.parse(text.replaceAll('"colour":"white"', '"colour":"grey"')); // renamed in the minimal theme
+    if (isValid(s)) return s; } catch { /* handled below */ }
   problems.damaged = true;
   put(`${which}-damaged`, text); // keep a copy instead of throwing it away
   put(which, null);
