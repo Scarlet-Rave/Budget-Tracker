@@ -105,7 +105,7 @@ const flows = {
   },
   async 'phone: sheet opens, spends and closes'() {
     const p = await open({ w: 390, h: 844, touch: true }); await env(p, 'fun').tap(); assert.ok(await p.locator('#desk').evaluate(d => d.matches(':modal')));
-    await p.screenshot({ path: `${OUT}/phone-sheet.png` }); await p.fill('#deskForm [name=amount]', '3'); await p.click('#deskGo'); assert.ok(await p.locator('#desk').isHidden()); assert.match(await T(p, '#toastText'), /RM3\.00/);
+    await p.screenshot({ path: `${OUT}/phone-sheet.png` }); await p.fill('#deskForm [name=amount]', '3'); await p.click('#deskGo'); assert.ok(await p.locator('#desk').isHidden()); await p.locator('#toastText').waitFor(); assert.match(await T(p, '#toastText'), /RM3\.00/);
     await p.click('#fab'); await p.click('.close'); assert.ok(await p.locator('#desk').isHidden()); await p.click('#fab'); await p.setViewportSize({ width: 1280, height: 720 }); await p.waitForFunction(() => !document.getElementById('desk').matches(':modal')); assert.ok(await p.locator('#deskForm').isVisible());
   },
   async 'keyboard only'() {
