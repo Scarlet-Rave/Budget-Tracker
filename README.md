@@ -1,58 +1,83 @@
 # Budget Tracker
 
-An envelope budget that runs in your browser. Put your money into envelopes, spend from them, and move money across when one runs short.
+**Budget Tracker helps you plan your money in envelopes and see what is left in each one.**
+
+### [Open the live website](https://scarlet-rave.github.io/Budget-Tracker/)
+
+No installation or account is required, and your budget stays in your browser.
+
+Put your money into envelopes such as food, transport and savings, then spend from them during the month. When one envelope runs short, you can move money from another. The website opens with sample data, so you can try it immediately.
 
 > Improved version, built in 2026. The original was a university group project.
 
-**[Open the live demo](https://scarlet-rave.github.io/Budget-Tracker/)**. It starts with sample data, so you can try it straight away.
+## Screenshots
 
-![The envelopes page with sample data](docs/envelopes.png)
+The screenshots use sample data.
 
-## Features
+![The envelopes page, showing what is left in each envelope](docs/screenshots/envelopes.png)
 
-- **Envelopes:** the note inside rises and falls with the money left. Drag money from one to another, or use the form. Dragging onto an overspent envelope moves enough to cover it.
-- **Monthly plans:** fill every envelope at once, or repeat last month.
-- **History:** search, filter, edit, delete with undo, and save as a CSV file.
-- **Months:** spending day by day, by envelope, and month by month.
-- **Your own budget:** start with a name and at least RM100, as in the original. The sample stays separate.
+![The month review, showing spending by day, envelope and month](docs/screenshots/month-review.png)
 
-## What changed from the original
+## Main features
 
-The original was a Java console program with registration, login, a balance, withdrawals and a dated history. It only recorded withdrawals, accepted negative amounts, and saved passwords as plain text.
+- Shows the money left in each envelope, with a warning when one is overspent
+- Moves money between envelopes by dragging or with a form
+- Plans a whole month at once, or repeats the plan from last month
+- Allows users to search, filter, edit and delete entries, and to undo the last change
+- Compares spending by day, by envelope and by month
+- Exports the history as a CSV file
 
-This version adds income, envelopes and plans, and checks every amount. It has no passwords, because the budget never leaves the browser.
+## How to use it
 
-## Run it
+1. Open the website and try the sample budget.
+2. Go to **My budget** and enter your name and starting amount (at least RM100).
+3. Click **Fill the envelopes** and decide how much goes into each one.
+4. Record your spending and any money you receive.
 
-You need [Node.js](https://nodejs.org) 22 or newer.
+## What is new in this version
 
-```
+The original was a Java program that ran in a text window. It offered registration, login, a balance, withdrawals and a dated history.
+
+- **Added:** income, envelopes, monthly plans, charts, search and CSV export.
+- **Corrected:** negative amounts are no longer accepted.
+- **Removed:** passwords, which the original saved as plain text. They are not needed, because the budget never leaves your browser.
+
+## Important notes
+
+- Your budget is saved in **one browser on one device**. Clearing the browser data removes it.
+- The application does not connect to a bank or move real money.
+- Dragging works with a mouse or pen. On a touch screen, please use **Move**.
+- All names and amounts in the sample budget are invented.
+
+## Project structure
+
+| To change | Go to |
+| --- | --- |
+| Page layout and text | `index.html` |
+| Colours and layout | `css/app.css` |
+| Buttons, forms and pages | `js/app.js` |
+| Budget rules and calculations | `js/budget.js` |
+| Charts | `js/charts.js` |
+| Sample data | `js/sample.js` |
+| Saving in the browser | `js/store.js` |
+| Tests | `tests/` |
+
+## Run the project locally
+
+**Requirements:** Node.js 22 or newer.
+
+```bash
+git clone https://github.com/Scarlet-Rave/Budget-Tracker.git
+cd Budget-Tracker
 npm start
 ```
 
-Then open http://localhost:4720. There is nothing to install or build.
+Then open http://localhost:4720 in your browser. Run `npm test` to test the calculations.
 
-## Tests
+To test the pages as well, run `npm install` and then `npm run test:browser`. This requires Google Chrome.
 
-```
-npm test
-npm install
-npm run test:browser
-```
+Any change on the `main` branch updates the live website automatically.
 
-The first command checks the calculations. The browser tests need Google Chrome, or Microsoft Edge with `CHANNEL=msedge`.
+**Built with:** HTML, CSS and JavaScript. Playwright is used for testing.
 
-## Tools used
-
-HTML, CSS and JavaScript, with no framework. Playwright is used only for testing.
-
-## Data and licences
-
-- All names, entries and amounts in the sample are invented.
-- Font: [Albert Sans](fonts/AlbertSans-OFL.txt), under the SIL Open Font License.
-
-## Known limits
-
-- A budget is saved in one browser on one device. Clearing the browser's data removes it.
-- It doesn't connect to a bank or move real money.
-- Dragging works with a mouse or pen. On a touch screen, use **Move**.
+**Credits and usage:** The [Albert Sans](fonts/AlbertSans-OFL.txt) font is used under the SIL Open Font License. This project does not have an open-source license yet.
