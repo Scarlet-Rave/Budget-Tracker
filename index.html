@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Budget Tracker</title>
+<meta name="description" content="An envelope budget that runs in your browser. Put your money into envelopes, spend from them and see what is left.">
+<meta name="theme-color" content="#c7ed92">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the budget</a>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#/"><img src="icon.svg" alt="" width="40" height="40">Budget Tracker</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#/" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5v10A1.5 1.5 0 0 0 4.5 19h15a1.5 1.5 0 0 0 1.5-1.5v-10L12 13z"/><path d="M6 7V4.5h12V7"/></svg>Envelopes</a>
+      <a href="#/history" data-nav="history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>History</a>
+      <a href="#/months" data-nav="months"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6M12 20V5M19 20v-9"/></svg>Months</a>
+      <a href="#/settings" data-nav="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.6-4 3.3-6 7-6s6.4 2 7 6"/></svg>My budget</a>
+    </nav>
+    <p class="bal">Balance <b id="balance"></b></p>
+  </header>
+  <p class="strip" id="strip" hidden></p>
+  <main id="main" tabindex="-1">
+    <noscript><p class="panel">This app needs JavaScript. Turn it on in your browser and reload the page.</p></noscript>
+
+    <section id="v-home" hidden>
+      <div class="head">
+        <div><h1 id="headline"></h1><p class="lead" id="lead"></p></div>
+        <div class="tools"><button class="fab" id="fab" type="button">Add spending</button><div class="month" data-month></div></div>
+      </div>
+      <div class="room">
+        <div class="grid" id="grid"></div>
+        <dialog class="desk" id="desk" aria-label="Spend, move or add money">
+          <form id="deskForm" novalidate>
+            <div class="desk-top">
+              <div class="switch" role="group" aria-label="What do you want to do?">
+                <button type="button" data-mode="spend">Spend</button><button type="button" data-mode="move">Move</button><button type="button" data-mode="in">Money in</button>
+              </div>
+              <button type="button" class="close" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            </div>
+            <label class="f" data-for="spend move"><span>From</span><select name="from"></select></label>
+            <label class="f" data-for="move"><span>To</span><select name="to"></select></label>
+            <label class="f" data-for="spend in"><span>What was it?</span><input name="what" maxlength="60" autocomplete="off"></label>
+            <label class="f"><span>Amount (RM)</span><input name="amount" inputmode="decimal" autocomplete="off" aria-describedby="deskMsg"></label>
+            <label class="f" data-for="spend in"><span>When</span><input name="at" type="datetime-local"></label>
+            <p class="msg" id="deskMsg" role="alert"></p>
+            <button class="go" id="deskGo"></button>
+          </form>
+          <section class="latest"><h2 id="latestTitle"></h2><ul id="latest"></ul></section>
+        </dialog>
+      </div>
+    </section>
+
+    <section id="v-history" hidden>
+      <div class="head"><div><h1>History</h1><p class="lead" id="histSum" role="status"></p></div>
+        <button class="btn" id="csv" type="button">Save as CSV</button></div>
+      <div class="panel">
+        <form class="filters" id="filters" role="search" onsubmit="return false">
+          <label class="f"><span>Search</span><input name="text" type="search" autocomplete="off"></label>
+          <label class="f"><span>Envelope</span><select name="env"></select></label>
+          <label class="f"><span>Month</span><select name="month"></select></label>
+        </form>
+        <div id="rows"></div>
+      </div>
+    </section>
+
+    <section id="v-months" hidden>
+      <div class="head"><div><h1 id="mTitle"></h1><p class="lead" id="mLead"></p></div><div class="month" data-month></div></div>
+      <div class="cols">
+        <section class="panel wide"><h2>Day by day</h2><p class="sub" id="lineSub"></p><div class="chart" id="line"></div>
+          <details><summary>Show as a table</summary><div class="tablebox" id="lineTable" tabindex="0" role="region" aria-label="Spending day by day"></div></details></section>
+        <section class="panel"><h2>Each envelope</h2><p class="sub">The upright mark is what you planned.</p><div id="bars"></div></section>
+        <section class="panel"><h2>Month by month</h2><p class="sub">Total spent, without savings. Choose a month to open it.</p><div id="months"></div></section>
+      </div>
+    </section>
+
+    <section id="v-settings" hidden>
+      <div class="head"><div><h1>My budget</h1><p class="lead" id="setLead"></p></div></div>
+      <div class="cols" id="settings"></div>
+    </section>
+  </main>
+  <footer>Improved version, built in 2026. The original was a university group project. <a href="#/settings">About this project</a></footer>
+</div>
+
+<dialog class="box" id="planBox" aria-labelledby="planTitle"><form id="planForm" novalidate>
+  <h2 id="planTitle"></h2><p class="sub">Decide how much goes into each envelope this month.</p>
+  <div id="planRows"></div><p class="rest" id="planRest" role="status"></p><p class="msg" id="planMsg" role="alert"></p>
+  <div class="acts"><button class="go">Fill envelopes</button><button type="button" class="btn" id="planCopy"></button><button type="button" class="btn" data-close>Cancel</button></div>
+</form></dialog>
+
+<dialog class="box" id="envBox" aria-labelledby="envTitle"><form id="envForm" novalidate>
+  <h2 id="envTitle"></h2>
+  <label class="f"><span>Name</span><input name="name" maxlength="18" autocomplete="off"></label>
+  <label class="f"><span id="envPlanLabel"></span><input name="plan" inputmode="decimal" autocomplete="off"></label>
+  <fieldset class="swatches"><legend>Colour</legend><div id="swatches"></div></fieldset>
+  <label class="check" id="savingRow"><input type="checkbox" name="saving"> This envelope is for saving, not spending</label>
+  <p class="msg" id="envMsg" role="alert"></p>
+  <div class="acts"><button class="go">Save envelope</button><button type="button" class="btn" data-close>Cancel</button></div>
+  <div class="danger" id="envDanger"><label class="f" id="intoRow"><span id="intoLabel"></span><select name="into"></select></label><p class="sub" id="intoNote"></p><button type="button" class="btn red" id="envDelete">Delete envelope</button></div>
+</form></dialog>
+
+<dialog class="box" id="txBox" aria-labelledby="txTitle"><form id="txForm" novalidate>
+  <h2 id="txTitle"></h2>
+  <label class="f"><span>What was it?</span><input name="what" maxlength="60" autocomplete="off"></label>
+  <label class="f" id="txEnvRow"><span>Envelope</span><select name="env"></select></label>
+  <label class="f"><span>Amount (RM)</span><input name="amount" inputmode="decimal" autocomplete="off"></label>
+  <label class="f"><span>When</span><input name="at" type="datetime-local"></label>
+  <p class="msg" id="txMsg" role="alert"></p>
+  <div class="acts"><button class="go">Save changes</button><button type="button" class="btn red" id="txDelete">Delete entry</button><button type="button" class="btn" data-close>Cancel</button></div>
+</form></dialog>
+
+<dialog class="box" id="askBox" aria-labelledby="askTitle"><h2 id="askTitle"></h2><p id="askText"></p>
+  <div class="acts"><button class="go red" id="askYes" type="button"></button><button class="btn" type="button" data-close>Cancel</button></div></dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastText"></span><button type="button" id="undo">Undo</button></div>
+</body>
+</html>
