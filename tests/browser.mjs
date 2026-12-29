@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
 
 const CHANNEL = process.env.CHANNEL || 'chrome';
-const PORT = CHANNEL === 'chrome' ? 4733 : 4734, URL_ = `http://127.0.0.1:${PORT}/`, OUT = `test-output/${CHANNEL}`; // separate, so two browsers can be tested at once
+const PORT = CHANNEL === 'chrome' ? 4733 : 4734, URL_ = process.env.BASE || `http://127.0.0.1:${PORT}/`, OUT = `test-output/${CHANNEL}`; // separate, so two browsers can be tested at once
 mkdirSync(OUT, { recursive: true });
 const server = spawn(process.execPath, ['tools/serve.mjs'], { env: { ...process.env, PORT } });
 await new Promise(r => server.stdout.once('data', r));
