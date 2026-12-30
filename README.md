@@ -8,7 +8,7 @@ No installation or account is required, and your budget stays in your browser.
 
 Put your money into envelopes such as food, transport and savings, then spend from them during the month. When one envelope runs short, you can move money from another. The website opens with sample data, so you can try it immediately.
 
-> Improved version, built in 2026. The original was a university group project.
+> Improved version, built in 2026. The original was an undergraduate group project completed in 2024.
 
 ## Screenshots
 
