@@ -38,9 +38,9 @@ The screenshots use sample data.
 
 The original was a Java program that ran in a text window. It offered registration, login, a balance, withdrawals and a dated history.
 
-- **Added:** income, envelopes, monthly plans, charts, search and CSV export.
-- **Corrected:** negative amounts are no longer accepted.
-- **Removed:** passwords, which the original saved as plain text. They are not needed, because the budget never leaves your browser.
+- **Added:** Income, envelopes, monthly plans, charts, search and CSV export.
+- **Corrected:** Negative amounts are no longer accepted.
+- **Removed:** Passwords, which the original saved as plain text. They are not needed, because the budget never leaves your browser.
 
 ## Important notes
 
