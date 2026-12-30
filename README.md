@@ -51,7 +51,7 @@ The first version was a Java program that ran in a text window. It offered regis
 
 ## Project structure
 
-| To change | Go to |
+| Section | File Location |
 | --- | --- |
 | Page layout and text | `index.html` |
 | Colours and layout | `css/app.css` |
