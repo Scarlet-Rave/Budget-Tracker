@@ -450,7 +450,7 @@ function drawSettings() {
       <div class="acts">${mine ? '<button type="button" class="btn" data-do="sample">Open the sample</button>' : ''}<button type="button" class="btn" data-do="reset">Reset sample data</button></div>
       ${own ? '<h2 class="gap">Erase my budget</h2><p class="sub">Removes your envelopes and entries from this browser for good.</p><button type="button" class="btn red" data-do="erase">Erase my budget</button>' : ''}</section>
     <section class="panel wide about"><h2>About this project</h2>
-      <p>Improved version, built in 2026. The original was an Undergraduate group project completed in 2024.</p>
+      <p>Improved version, built in 2026. The original was an Undergraduate group project completed in March 2024.</p>
       <p>It was a Java program that ran in a text window. You could register, sign in, see your balance, withdraw money and read a dated history. It had no way to record income, say what the money was for, or set a budget.</p>
       <p>This version keeps the balance, the dated history and the RM100 minimum start. It adds envelopes, monthly plans, search, charts and a CSV file. Amounts are checked, so nothing can be negative. Nothing is sent anywhere, and no real money moves.</p></section>`;
 }
