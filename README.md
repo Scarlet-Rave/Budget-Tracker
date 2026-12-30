@@ -36,7 +36,7 @@ The screenshots use sample data.
 
 ## What is new in this version
 
-The original was a Java program that ran in a text window. It offered registration, login, a balance, withdrawals and a dated history.
+The first version was a Java program that ran in a text window. It offered registration, login, a balance, withdrawals and a dated history.
 
 - **Added:** Income, envelopes, monthly plans, charts, search and CSV export.
 - **Corrected:** Negative amounts are no longer accepted.
